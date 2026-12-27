@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Related Game-Themed Animated Background -->
+  <div class="arena-bg" aria-hidden="true">
+    <div class="bg-glow bg-glow-one"></div>
+    <div class="bg-glow bg-glow-two"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-symbols">
+      <span class="float-icon f1">✊</span>
+      <span class="float-icon f2">✋</span>
+      <span class="float-icon f3">✌️</span>
+      <span class="float-icon f4">✊</span>
+      <span class="float-icon f5">✋</span>
+      <span class="float-icon f6">✌️</span>
+    </div>
+  </div>
+
+  <!-- VIEW 1: USER LOGIN / REGISTER PAGE -->
+  <section id="loginView" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">✊ ✋ ✌️</div>
+        <h1>Rock Paper Scissors</h1>
+        <p class="auth-subtitle">Sign in to enter your game dashboard</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tabLogin" class="auth-tab active" type="button">Login</button>
+        <button id="tabRegister" class="auth-tab" type="button">Create Account</button>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <label class="field">
+          <span>Username</span>
+          <input id="usernameInput" type="text" placeholder="Enter username" required autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="passwordInput" type="password" placeholder="Enter password" required autocomplete="current-password" />
+        </label>
+        <div id="authError" class="auth-error hidden" role="alert"></div>
+        <button id="authSubmitBtn" class="btn-primary" type="submit">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW 2: USER DASHBOARD -->
+  <section id="dashboardView" class="app-shell hidden">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Player Dashboard</h1>
+        <p class="subtitle">Welcome back, <strong id="dashUsername">Player</strong></p>
+      </div>
+      <div class="top-actions">
+        <button id="logoutFromDashBtn" class="btn-outline" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="dashboard-hero">
+      <div class="hero-text">
+        <span id="dashStatusBadge" class="status-pill stopped">Game Stopped</span>
+        <h2>Ready to Play Rock · Paper · Scissors?</h2>
+        <p>Start a match to challenge the computer, track your win rate, and build your streak.</p>
+        <div class="hero-actions">
+          <button id="dashStartGameBtn" class="btn-primary btn-lg" type="button">▶ Start Game</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <span>✊</span>
+        <span>✋</span>
+        <span>✌️</span>
+      </div>
+    </div>
+
+    <section class="scoreboard" aria-label="Player Stats Summary">
+      <div class="score-card player-score">
+        <span class="score-label">Total Wins</span>
+        <strong id="dashWins" class="score-value">0</strong>
+      </div>
+      <div class="score-card ties-score">
+        <span class="score-label">Total Ties</span>
+        <strong id="dashTies" class="score-value">0</strong>
+      </div>
+      <div class="score-card computer-score">
+        <span class="score-label">Computer Wins</span>
+        <strong id="dashLosses" class="score-value">0</strong>
+      </div>
+      <div class="score-card meta-score">
+        <span class="score-label">Win Rate</span>
+        <strong id="dashWinRate" class="score-value">0%</strong>
+      </div>
+    </section>
+  </section>
+
+  <!-- VIEW 3: PLAY ARENA -->
+  <main id="playView" class="app-shell hidden">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Rock · Paper · Scissors</h1>
+        <p class="subtitle">Player: <strong id="playUsername">Player</strong></p>
+      </div>
+      <div class="top-actions">
+        <button id="backToDashBtn" class="btn-ghost" type="button">Dashboard</button>
+        <button id="startGameBtn" class="btn-start" type="button">▶ Start</button>
+        <button id="stopGameBtn" class="btn-stop" type="button">■ Stop</button>
+        <button id="resetBtn" class="btn-outline" type="button" title="Reset Score (Esc)">Reset</button>
+        <button id="logoutFromPlayBtn" class="btn-ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-score">
+        <span class="score-label">You</span>
+        <strong id="playerScore" class="score-value">0</strong>
+      </div>
+      <div class="score-card ties-score">
+        <span class="score-label">Ties</span>
+        <strong id="tiesScore" class="score-value">0</strong>
+      </div>
+      <div class="score-card computer-score">
+        <span class="score-label">Computer</span>
+        <strong id="computerScore" class="score-value">0</strong>
+      </div>
+      <div class="score-card meta-score">
+        <span class="score-label">Win Rate / Streak</span>
+        <strong class="score-value meta-text">
+          <span id="winRate">0%</span> · 🔥<span id="streakCount">0</span>
+        </strong>
+      </div>
+    </section>
+
+    <!-- Battle Stage -->
+    <section class="battle-stage" aria-live="polite">
+      <div id="playerCard" class="fighter-card">
+        <span class="fighter-tag">PLAYER</span>
+        <div id="playerEmoji" class="fighter-emoji">❔</div>
+        <span id="playerChoiceLabel" class="fighter-choice">Make your move</span>
+      </div>
+
+      <div class="vs-center">
+        <div class="vs-pill">VS</div>
+        <div id="roundBadge" class="round-badge">Round 0</div>
+        <span id="gameStatusPill" class="status-pill stopped">Stopped</span>
+      </div>
+
+      <div id="computerCard" class="fighter-card">
+        <span class="fighter-tag">COMPUTER</span>
+        <div id="computerEmoji" class="fighter-emoji">💻</div>
+        <span id="computerChoiceLabel" class="fighter-choice">Waiting...</span>
+      </div>
+    </section>
+
+    <!-- Result Banner -->
+    <div id="resultBanner" class="result-banner neutral" role="status">
+      Choose Rock, Paper, or Scissors below (or press <strong>R</strong>, <strong>P</strong>, <strong>S</strong>)
+    </div>
+
+    <!-- Player Controls -->
+    <section class="controls" aria-label="Choose your move">
+      <button class="choice-btn" data-choice="rock" type="button">
+        <span class="choice-emoji">✊</span>
+        <span class="choice-name">Rock</span>
+        <span class="choice-rule">Crushes Scissors</span>
+        <kbd>R</kbd>
+      </button>
+
+      <button class="choice-btn" data-choice="paper" type="button">
+        <span class="choice-emoji">✋</span>
+        <span class="choice-name">Paper</span>
+        <span class="choice-rule">Covers Rock</span>
+        <kbd>P</kbd>
+      </button>
+
+      <button class="choice-btn" data-choice="scissors" type="button">
+        <span class="choice-emoji">✌️</span>
+        <span class="choice-name">Scissors</span>
+        <span class="choice-rule">Cuts Paper</span>
+        <kbd>S</kbd>
+      </button>
+    </section>
+
+    <!-- Recent Rounds History -->
+    <section class="history-section" aria-label="Recent Rounds">
+      <div class="history-header">
+        <h2>Recent Rounds</h2>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">No rounds played yet. Start the match!</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
